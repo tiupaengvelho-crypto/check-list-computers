@@ -1,388 +1,484 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
-
 <head>
-
-<meta charset="UTF-8" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-<title>Inventário de equipamentos · UPA Engenho Velho</title>
-
-<!-- Fonte Inter -->
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-<!-- Tailwind CSS via CDN -->
-
-<script src="https://cdn.tailwindcss.com"></script>
-
-<script>
-
-tailwind.config = {
-
-darkMode: 'class',
-
-theme: {
-
-extend: {
-
-fontFamily: {
-
-sans: ['Inter', 'sans-serif'],
-
-},
-
-colors: {
-
-brand: {
-
-dark: '#0b4f4a',
-
-mid: '#0d5c56',
-
-hover: '#083b37',
-
-amber: '#d9923b',
-
-},
-
-},
-
-},
-
-},
-
-};
-
-</script>
-
-<style>
-
-body {
-
-font-family: 'Inter', sans-serif;
-
-transition: background-color 0.25s ease, color 0.25s ease;
-
-}
-
-
-
-.progress-bar-fill {
-
-transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-
-}
-
-
-
-.donut-segment {
-
-transition: stroke-dasharray 0.45s ease, stroke-dashoffset 0.45s ease;
-
-}
-
-
-
-::-webkit-scrollbar {
-
-width: 6px;
-
-height: 6px;
-
-}
-
-::-webkit-scrollbar-track {
-
-background: transparent;
-
-}
-
-::-webkit-scrollbar-thumb {
-
-background: rgba(11, 79, 74, 0.25);
-
-border-radius: 9999px;
-
-}
-
-.dark ::-webkit-scrollbar-thumb {
-
-background: rgba(255, 255, 255, 0.2);
-
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventário de equipamentos · UPA Engenho Velho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: { brand: { dark: '#0b4f4a', mid: '#0d5c56', amber: '#d9923b' } }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .bar-fill { transition: width 0.35s ease; }
+  </style>
 </head>
-
 <body class="bg-[#f4f7f7] text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
 
-
-
-<!-- =========================================================
-
-BARRA DE LOGOS INSTITUCIONAL (Fundo Branco)
-========================================================= -->
-
-<div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-3 px-4 transition-colors">
-
-<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-around gap-6 md:gap-10">
-
-
-
-<!-- Logo 1: FMSA - Hospital Maria Lucinda -->
-
-<div class="flex flex-col items-center justify-center select-none">
-
-<div class="flex items-center gap-1.5">
-
-<svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FMSA">
-
-<circle cx="32" cy="32" r="29" stroke="#1b5e20" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.45"/>
-
-<text x="15" y="27" fill="#1b5e20" font-family="Inter, sans-serif" font-weight="800" font-size="13">F</text>
-
-<text x="25" y="22" fill="#1b5e20" font-family="Inter, sans-serif" font-weight="800" font-size="13">M</text>
-
-<text x="38" y="27" fill="#1b5e20" font-family="Inter, sans-serif" font-weight="800" font-size="13">S</text>
-
-<text x="27" y="38" fill="#1b5e20" font-family="Inter, sans-serif" font-weight="800" font-size="13">A</text>
-
-<path d="M18 43 C26 49, 38 49, 46 43" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
-
-<path d="M22 47 C28 51, 36 51, 42 47" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
-
-</svg>
-
-</div>
-
-<span class="text-[8px] font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase -mt-1">Hospital Maria Lucinda</span>
-
-</div>
-
-
-
-<!-- Logo 2: SUS -->
-
-<div class="flex items-center gap-2 select-none">
-
-<span class="text-3xl font-black tracking-tighter text-[#1e3a8a] dark:text-blue-400">SUS</span>
-
-<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SUS">
-
-<rect x="14" y="2" width="12" height="36" fill="#1e3a8a" class="dark:fill-blue-400"/>
-
-<rect x="2" y="14" width="36" height="12" fill="#1e3a8a" class="dark:fill-blue-400"/>
-
-<rect x="12" y="12" width="16" height="16" fill="#2563eb" opacity="0.25"/>
-
-</svg>
-
-</div>
-
-
-
-<!-- Logo 3: Secretaria da Saúde / Governo de Pernambuco -->
-
-<div class="flex items-center gap-3 select-none">
-
-<div class="text-right leading-tight">
-
-<div class="text-xs font-medium text-slate-600 dark:text-slate-300">Secretaria</div>
-
-<div class="text-xs font-medium text-slate-600 dark:text-slate-300">da Saúde</div>
-
-</div>
-
-<svg class="w-10 h-10 text-slate-700 dark:text-slate-300" viewBox="0 0 48 48" fill="none" aria-label="Brasão Pernambuco">
-
-<circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
-
-<path d="M24 10L34 15V24C34 31 29.5 36.5 24 39C18.5 36.5 14 31 14 24V15L24 10Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
-
-<circle cx="24" cy="23" r="4" fill="currentColor" opacity="0.3"/>
-
-<path d="M18 29H30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-
-</svg>
-
-<div class="leading-none">
-
-<div class="text-[7px] font-bold text-[#1e3a8a] dark:text-blue-400 uppercase tracking-wider mb-0.5">Governo de</div>
-
-<div class="flex flex-col font-black text-xs leading-[0.9] tracking-tight">
-
-<span class="text-[#2563eb]">PER</span>
-
-<span class="text-[#eab308]">NAM</span>
-
-<span class="text-[#dc2626]">BUCO</span>
-
-</div>
-
-<div class="text-[6px] font-semibold text-slate-500 dark:text-slate-400 uppercase mt-0.5">Estado de mudança</div>
-
-</div>
-
-</div>
-
-
-
-<!-- Logo 4: UPA 24h Engenho Velho -->
-
-<div class="flex flex-col items-center leading-none select-none">
-
-<div class="flex items-baseline gap-0.5">
-
-<span class="text-2xl font-black tracking-tighter text-[#15803d] dark:text-emerald-400">UPA</span>
-
-<span class="text-2xl font-black tracking-tighter text-[#1d4ed8] dark:text-blue-400">24h</span>
-
-</div>
-
-<span class="text-[7px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Unidade de Pronto Atendimento</span>
-
-<span class="text-xs font-black text-[#4d7c0f] dark:text-lime-400 tracking-wide mt-0.5">ENGENHO VELHO</span>
-
-</div>
-
-
-
-</div>
-
-</div>
-
-
-
-<!-- =========================================================
-
-2. CABEÇALHO PRINCIPAL (Verde Petróleo Escuro)
-
-========================================================= -->
-
-<header class="bg-[#0b4f4a] dark:bg-[#083431] text-white shadow-sm">
-
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-
-<div>
-
-<p class="text-xs sm:text-sm text-teal-100/90 font-medium tracking-wide">
-
-UPA Engenho Velho · Tecnologia da Informação
-
-</p>
-
-<h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">
-
-Inventário de equipamentos
-
-</h1>
-
-</div>
-
-
-
-<!-- Seletor de Tema -->
-
-<div class="flex items-center gap-3 self-start sm:self-center">
-
-<label for="themeSelect" class="text-sm font-semibold text-teal-50">Tema</label>
-
-<div class="relative">
-
-<select id="themeSelect"
-
-class="appearance-none bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium rounded-lg pl-3.5 pr-9 py-2 shadow-sm border border-transparent dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-300 cursor-pointer">
-
-<option value="light">Modo claro</option>
-
-<option value="dark">Modo escuro</option>
-
-</select>
-
-<svg class="w-4 h-4 text-slate-600 dark:text-slate-300 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-
-</svg>
-
-</div>
-
-</div>
-
-</div>
-
-</header>
-
-
-
-<!-- =========================================================
-
-3. TELA DE LOGIN (Sem Conta Google - Usuário e Senha)
-
-========================================================= -->
-
-<section id="loginView" class="flex-1 flex items-center justify-center p-4 sm:p-6">
-
-<div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
-
-<div class="bg-[#0d5c56] dark:bg-[#083431] px-6 py-5 text-white">
-
-<p class="text-xs font-medium text-teal-100/90 uppercase tracking-wider">UPA Engenho Velho · Tecnologia da Informação</p>
-
-<h2 class="text-xl font-extrabold mt-0.5">Inventário de equipamentos</h2>
-
-<p class="text-xs text-teal-100/80 mt-1">Acesse com seu usuário e senha institucional</p>
-
-</div>
-
-
-
-<form id="formLogin" class="p-6 space-y-4">
-
-<div id="loginError" class="hidden rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:text-red-300">
-
-Usuário ou senha inválidos. Verifique suas credenciais.
-
-</div>
-
-
-
-<div>
-
-<label for="loginUser" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Usuário</label>
-
-<input type="text" id="loginUser" required autocomplete="username" placeholder="Digite seu usuário"
-
-class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0b4f4a]"/>
-
-</div>
-
-
-
-<div>
-
-<label for="loginPass" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Senha</label>
-
-<div class="relative">
-
-<input type="password" id="loginPass" required autocomplete="current-password" placeholder="Digite sua senha"
-
-class="w-full pl-3.5 pr-11 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0b4f4a]"/>
-
-<button type="button" onclick="togglePasswordVisibility('loginPass')" aria-label="Mostrar ou ocultar senha"
-
-class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
-
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-
-<path stroke-
+  <!-- Barra institucional -->
+  <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-3 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-around gap-6 text-center select-none">
+      <div>
+        <div class="text-sm font-black text-emerald-800 dark:text-emerald-400">FMSA</div>
+        <div class="text-[10px] font-bold uppercase text-slate-500">Hospital Maria Lucinda</div>
+      </div>
+      <div class="text-2xl font-black text-blue-900 dark:text-blue-400">SUS +</div>
+      <div class="leading-tight">
+        <div class="text-[10px] font-semibold text-slate-500">Secretaria da Saúde</div>
+        <div class="text-xs font-black tracking-tight">
+          <span class="text-blue-600">PER</span><span class="text-amber-500">NAM</span><span class="text-red-600">BUCO</span>
+        </div>
+      </div>
+      <div class="leading-none">
+        <div class="text-xl font-black"><span class="text-emerald-700 dark:text-emerald-400">UPA</span> <span class="text-blue-700 dark:text-blue-400">24h</span></div>
+        <div class="text-[9px] font-bold uppercase text-slate-500">Unidade de Pronto Atendimento</div>
+        <div class="text-xs font-black text-lime-700 dark:text-lime-400">ENGENHO VELHO</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="bg-[#0b4f4a] dark:bg-[#083431] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <p class="text-xs sm:text-sm text-teal-100/90 font-medium">UPA Engenho Velho · Tecnologia da Informação</p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Inventário de equipamentos</h1>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <label for="themeSelect" class="text-sm font-semibold text-teal-50">Tema</label>
+        <select id="themeSelect" class="bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium rounded-lg px-3 py-2">
+          <option value="light">Modo claro</option>
+          <option value="dark">Modo escuro</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login -->
+  <section id="loginView" class="flex-1 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <div class="bg-[#0d5c56] px-6 py-5 text-white">
+        <p class="text-xs uppercase tracking-wider text-teal-100/90">UPA Engenho Velho · TI</p>
+        <h2 class="text-xl font-extrabold mt-0.5">Acesso ao inventário</h2>
+        <p class="text-xs text-teal-100/80 mt-1">Entre com o seu utilizador e palavra-passe</p>
+      </div>
+      <form id="loginForm" class="p-6 space-y-4">
+        <div id="loginError" class="hidden rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 px-3 py-2 text-xs font-medium text-red-700 dark:text-red-300">
+          Utilizador ou palavra-passe inválidos.
+        </div>
+        <div>
+          <label for="loginUser" class="block text-xs font-semibold mb-1">Utilizador</label>
+          <input id="loginUser" type="text" required autocomplete="username" placeholder="admin"
+            class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
+        </div>
+        <div>
+          <label for="loginPass" class="block text-xs font-semibold mb-1">Palavra-passe</label>
+          <div class="relative">
+            <input id="loginPass" type="password" required autocomplete="current-password" placeholder="•••••"
+              class="w-full pl-3.5 pr-16 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
+            <button type="button" id="togglePassBtn" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#0b4f4a] dark:text-teal-300">
+              Mostrar
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-[#0b4f4a] hover:bg-[#083b37] text-white text-sm font-semibold">
+          Entrar
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <main id="appView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="text-sm font-medium text-slate-600 dark:text-slate-300">
+        <span id="sessionInfo">Administrador · Administrador</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="btnUsers" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">Gerir acessos</button>
+        <button id="btnChangePass" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">Alterar minha senha</button>
+        <button id="btnLogout" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">Sair</button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h2 class="text-2xl font-extrabold">Dashboard</h2>
+      <div class="flex flex-wrap gap-2">
+        <button id="btnMaint" class="px-4 py-2 text-sm font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">Gastos com manutenção</button>
+        <button id="btnExport" class="px-4 py-2 text-sm font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">Baixar Excel</button>
+        <button id="btnToggleList" class="px-4 py-2 text-sm font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">Consultar equipamentos</button>
+        <button id="btnAdd" class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#0b4f4a] hover:bg-[#083b37] text-white">Cadastrar equipamento</button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+
+    <!-- Gráficos -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+        <h3 class="text-base font-bold mb-4">Por tipo</h3>
+        <div id="typeBars" class="space-y-4"></div>
+      </section>
+
+      <section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+        <h3 class="text-base font-bold mb-4">Por vínculo patrimonial</h3>
+        <div class="flex flex-col items-center justify-center py-2">
+          <div class="relative w-44 h-44 flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#e2e8f0" stroke-width="18" />
+              <circle id="donutAlugado" cx="60" cy="60" r="44" fill="none" stroke="#d9923b" stroke-width="18" stroke-dasharray="0 276.46" />
+            </svg>
+            <div class="absolute text-center">
+              <div id="donutTotal" class="text-3xl font-extrabold">0</div>
+            </div>
+          </div>
+          <div id="donutLegend" class="mt-4 flex flex-wrap justify-center gap-4 text-xs font-semibold"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tabela de equipamentos -->
+    <section id="listSection" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="text-base font-bold">Equipamentos cadastrados</h3>
+        <input id="searchInput" type="search" placeholder="Filtrar por tipo, setor ou patrimônio..."
+          class="px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" />
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-500">
+            <tr>
+              <th class="py-2 pr-3">Tipo</th>
+              <th class="py-2 pr-3">Património</th>
+              <th class="py-2 pr-3">Setor</th>
+              <th class="py-2 pr-3">Estado</th>
+              <th class="py-2 pr-3">Vínculo</th>
+              <th class="py-2 pr-3">Manutenção (R$)</th>
+              <th class="py-2">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="equipTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal simples -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="text-lg font-bold"></h3>
+        <button id="modalClose" class="text-slate-500 hover:text-slate-800 dark:hover:text-white text-lg font-bold">&times;</button>
+      </div>
+      <div id="modalBody" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    const KEYS = {
+      theme: 'upa_ev_theme',
+      users: 'upa_ev_users',
+      session: 'upa_ev_session',
+      equips: 'upa_ev_equips'
+    };
+
+    const defaultUsers = [
+      { username: 'admin', name: 'Administrador', role: 'Administrador', password: 'admin' }
+    ];
+
+    const defaultEquips = [
+      { id: 1, type: 'Monitor', asset: 'EV-MON-001', sector: 'Receção', status: 'Em uso', bond: 'Alugado', maintCost: 0 },
+      { id: 2, type: 'Monitor', asset: 'EV-MON-002', sector: 'Triagem', status: 'Em uso', bond: 'Alugado', maintCost: 0 },
+      { id: 3, type: 'Desktop', asset: 'EV-DSK-001', sector: 'TI', status: 'Em uso', bond: 'Alugado', maintCost: 0 }
+    ];
+
+    const typesList = ['Monitor', 'Desktop', 'Notebook', 'TV'];
+
+    const load = (k, fallback) => {
+      try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
+    };
+    const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    function applyTheme(mode) {
+      document.documentElement.classList.toggle('dark', mode === 'dark');
+      document.getElementById('themeSelect').value = mode;
+      localStorage.setItem(KEYS.theme, mode);
+    }
+
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+
+    function renderApp() {
+      const session = load(KEYS.session, null);
+      const loginView = document.getElementById('loginView');
+      const appView = document.getElementById('appView');
+
+      if (!session) {
+        loginView.classList.remove('hidden');
+        appView.classList.add('hidden');
+        return;
+      }
+
+      loginView.classList.add('hidden');
+      appView.classList.remove('hidden');
+      document.getElementById('sessionInfo').textContent = `${session.name} · ${session.role}`;
+
+      const equips = load(KEYS.equips, defaultEquips);
+      const total = equips.length;
+      const countByStatus = (s) => equips.filter(e => e.status === s).length;
+
+      const kpis = [
+        { label: 'Total de equipamentos', value: total },
+        { label: 'Em uso', value: countByStatus('Em uso') },
+        { label: 'Em reserva', value: countByStatus('Em reserva') },
+        { label: 'Em manutenção', value: countByStatus('Em manutenção') },
+        { label: 'Inoperantes', value: countByStatus('Inoperantes') }
+      ];
+
+      document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+          <div class="text-2xl font-extrabold">${k.value}</div>
+          <div class="text-xs text-slate-500 mt-1">${k.label}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('typeBars').innerHTML = typesList.map(t => {
+        const c = equips.filter(e => e.type === t).length;
+        const pct = total ? Math.round((c / total) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-1">
+              <span>${t}</span><span class="font-bold">${c}</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="bar-fill h-full bg-[#0b4f4a] dark:bg-teal-400" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const alugado = equips.filter(e => e.bond === 'Alugado').length;
+      const proprio = total - alugado;
+      const circ = 2 * Math.PI * 44;
+      const seg = total ? (alugado / total) * circ : 0;
+      const donut = document.getElementById('donutAlugado');
+      donut.setAttribute('stroke-dasharray', `${seg} ${circ}`);
+      document.getElementById('donutTotal').textContent = total;
+      const pctAlug = total ? Math.round((alugado / total) * 100) : 0;
+      document.getElementById('donutLegend').innerHTML = `
+        <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm bg-[#d9923b] inline-block"></i>Alugado: ${alugado} · ${pctAlug}%</span>
+        <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm bg-slate-400 inline-block"></i>Próprio: ${proprio}</span>
+      `;
+
+      const term = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = equips.filter(e =>
+        [e.type, e.asset, e.sector, e.status, e.bond].some(v => String(v).toLowerCase().includes(term))
+      );
+
+      document.getElementById('equipTableBody').innerHTML = filtered.map(e => `
+        <tr>
+          <td class="py-2.5 pr-3 font-medium">${e.type}</td>
+          <td class="py-2.5 pr-3">${e.asset}</td>
+          <td class="py-2.5 pr-3">${e.sector}</td>
+          <td class="py-2.5 pr-3">${e.status}</td>
+          <td class="py-2.5 pr-3">${e.bond}</td>
+          <td class="py-2.5 pr-3">${Number(e.maintCost || 0).toFixed(2)}</td>
+          <td class="py-2.5">
+            <button data-del="${e.id}" class="text-xs font-semibold text-red-600 hover:underline">Excluir</button>
+          </td>
+        </tr>
+      `).join('') || `<tr><td colspan="7" class="py-4 text-center text-slate-500">Nenhum equipamento encontrado.</td></tr>`;
+
+      document.querySelectorAll('[data-del]').forEach(btn => {
+        btn.onclick = () => {
+          const id = Number(btn.dataset.del);
+          save(KEYS.equips, load(KEYS.equips, defaultEquips).filter(e => e.id !== id));
+          renderApp();
+        };
+      });
+    }
+
+    // Inicialização
+    if (!localStorage.getItem(KEYS.users)) save(KEYS.users, defaultUsers);
+    if (!localStorage.getItem(KEYS.equips)) save(KEYS.equips, defaultEquips);
+    applyTheme(localStorage.getItem(KEYS.theme) || 'light');
+
+    document.getElementById('themeSelect').onchange = (e) => applyTheme(e.target.value);
+    document.getElementById('modalClose').onclick = closeModal;
+
+    document.getElementById('togglePassBtn').onclick = () => {
+      const inp = document.getElementById('loginPass');
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      document.getElementById('togglePassBtn').textContent = isPass ? 'Ocultar' : 'Mostrar';
+    };
+
+    document.getElementById('loginForm').onsubmit = (e) => {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value;
+      const users = load(KEYS.users, defaultUsers);
+      const found = users.find(x => x.username === u && x.password === p);
+      if (!found) {
+        document.getElementById('loginError').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('loginError').classList.add('hidden');
+      save(KEYS.session, { username: found.username, name: found.name, role: found.role });
+      renderApp();
+    };
+
+    document.getElementById('btnLogout').onclick = () => {
+      localStorage.removeItem(KEYS.session);
+      renderApp();
+    };
+
+    document.getElementById('btnAdd').onclick = () => {
+      openModal('Cadastrar equipamento', `
+        <form id="addEquipForm" class="space-y-3">
+          <select name="type" class="w-full px-3 py-2 text-sm rounded-lg border dark:bg-slate-800 dark:border-slate-700">
+            <option>Monitor</option><option>Desktop</option><option>Notebook</option><option>TV</option>
+          </select>
+          <input name="asset" required placeholder="Património (ex: EV-MON-003)" class="w-full px-3 py-2 text-sm rounded-lg border dark:bg-slate-800 dark:border-slate-700" />
+          <input name="sector" required placeholder="Setor (ex: Consultório 1)" class="w-full px-3 py-2 text-sm rounded-lg border dark:bg-slate-800 dark:border-slate-700" />
+          <select name="status" class="w-full px-3 py-2 text-sm rounded-lg border dark:bg-slate-800 dark:border-slate-700">
+            <option>Em uso</option><option>Em reserva</option><option>Em manutenção</option><option>Inoperantes</option>
+          </select>
+          <select name="bond" class="w-full px-3 py-2 text-sm rounded-lg border dark:bg-slate-800 dark:border-slate-700">
+            <option>Alugado</option><option>Próprio</option>
+          </select>
+          <button class="w-full py-2 rounded-lg bg-[#0b4f4a] text-white text-sm font-semibold">Guardar</button>
+        </form>
+      `);
+      document.getElementById('addEquipForm').onsubmit = (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(ev.target);
+        const equips = load(KEYS.equips, defaultEquips);
+        equips.push({
+          id: Date.now(),
+          type: fd.get('type'),
+          asset: fd.get('asset').trim(),
+          sector: fd.get('sector').trim(),
+          status: fd.get('status'),
+          bond: fd.get('bond'),
+          maintCost: 0
+        });
+        save(KEYS.equips, equips);
+        closeModal();
+        renderApp();
+      };
+    };
+
+    document.getElementById('btnMaint').onclick = () => {
+      const equips = load(KEYS.equips, defaultEquips);
+      const totalCost = equips.reduce((s, e) => s + Number(e.maintCost || 0), 0);
+      openModal('Gastos com manutenção', `
+        <p class="text-sm">Total acumulado: <strong>R$ ${totalCost.toFixed(2)}</strong></p>
+        <form id="maintForm" class="space-y-3">
+          <select name="id" class="w-full px-3 py-2 text-sm rounded-lg border dark:bg-slate-800 dark:border-slate-700">
+            ${equips.map(e => `<option value="${e.id}">${e.asset} · ${e.type}</option>`).join('')}
+          </select>
+          <input name="cost" type="number" step="0.01" min="0" required placeholder="Valor a adicionar (R$)" class="w-full px-3 py-2 text-sm rounded-lg border dark:bg-slate-800 dark:border-slate-700" />
+          <button class="w-full py-2 rounded-lg bg-[#0b4f4a] text-white text-sm font-semibold">Registar gasto</button>
+        </form>
+      `);
+      document.getElementById('maintForm').onsubmit = (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(ev.target);
+        const id = Number(fd.get('id'));
+        const add = Number(fd.get('cost') || 0);
+        const equips = load(KEYS.equips, defaultEquips).map(e =>
+          e.id === id ? { ...e, maintCost: Number(e.maintCost || 0) + add } : e
+        );
+        save(KEYS.equips, equips);
+        closeModal();
+        renderApp();
+      };
+    };
+
+    document.getElementById('btnExport').onclick = () => {
+      const equips = load(KEYS.equips, defaultEquips);
+      const rows = [['Tipo', 'Patrimonio', 'Setor', 'Estado', 'Vinculo', 'Manutencao_BRL']];
+      equips.forEach(e => rows.push([e.type, e.asset, e.sector, e.status, e.bond, Number(e.maintCost || 0).toFixed(2)]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(';')).join('\n');
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'inventario-upa-engenho-velho.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById('btnChangePass').onclick = () => {
+      openModal('Alterar minha senha', `
+        <form id="passForm" class="space-y-3">
+          <input name="pass" type="password" required minlength="4" placeholder="Nova palavra-passe" class="w-full px-3 py-2 text-sm rounded-lg border dark:bg-slate-800 dark:border-slate-700" />
+          <button class="w-full py-2 rounded-lg bg-[#0b4f4a] text-white text-sm font-semibold">Atualizar</button>
+        </form>
+      `);
+      document.getElementById('passForm').onsubmit = (ev) => {
+        ev.preventDefault();
+        const session = load(KEYS.session, null);
+        const pass = new FormData(ev.target).get('pass');
+        const users = load(KEYS.users, defaultUsers).map(u =>
+          u.username === session.username ? { ...u, password: pass } : u
+        );
+        save(KEYS.users, users);
+        closeModal();
+      };
+    };
+
+    document.getElementById('btnUsers').onclick = () => {
+      const users = load(KEYS.users, defaultUsers);
+      openModal('Gerir acessos', `
+        <ul class="text-sm space-y-1.5 border-b pb-3 dark:border-slate-800">
+          ${users.map(u => `<li><strong>${u.username}</strong> · ${u.role}</li>`).join('')}
+        </ul>
+        <form id="userForm" class="space-y-2.5 pt-1">
+          <input name="username" required placeholder="Novo utilizador" class="w-full px-3 py-2 text-sm rounded-lg border dark:bg-slate-800 dark:border-slate-700" />
+          <input name="password" type="password" required placeholder="Palavra-passe" class="w-full px-3 py-2 text-sm rounded-lg border dark:bg-slate-800 dark:border-slate-700" />
+          <button class="w-full py-2 rounded-lg bg-[#0b4f4a] text-white text-sm font-semibold">Adicionar utilizador</button>
+        </form>
+      `);
+      document.getElementById('userForm').onsubmit = (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(ev.target);
+        const username = fd.get('username').trim();
+        const password = fd.get('password');
+        const users = load(KEYS.users, defaultUsers);
+        if (!users.some(u => u.username === username)) {
+          users.push({ username, name: username, role: 'Operador', password });
+          save(KEYS.users, users);
+        }
+        closeModal();
+      };
+    };
+
+    document.getElementById('btnToggleList').onclick = () => {
+      document.getElementById('listSection').scrollIntoView({ behavior: 'smooth' });
+    };
+    document.getElementById('searchInput').oninput = renderApp;
+
+    renderApp();
+  </script>
+</body>
+</html>
