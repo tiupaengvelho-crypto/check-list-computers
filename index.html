@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Inventário de equipamentos · UPA Engenho Velho</title>
+
+<!-- Fonte Inter -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Tailwind CSS via CDN -->
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+
+tailwind.config = {
+
+darkMode: 'class',
+
+theme: {
+
+extend: {
+
+fontFamily: {
+
+sans: ['Inter', 'sans-serif'],
+
+},
+
+colors: {
+
+brand: {
+
+dark: '#0b4f4a',
+
+mid: '#0d5c56',
+
+hover: '#083b37',
+
+amber: '#d9923b',
+
+},
+
+},
+
+},
+
+},
+
+};
+
+</script>
+
+<style>
+
+body {
+
+font-family: 'Inter', sans-serif;
+
+transition: background-color 0.25s ease, color 0.25s ease;
+
+}
+
+
+
+.progress-bar-fill {
+
+transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+
+}
+
+
+
+.donut-segment {
+
+transition: stroke-dasharray 0.45s ease, stroke-dashoffset 0.45s ease;
+
+}
+
+
+
+::-webkit-scrollbar {
+
+width: 6px;
+
+height: 6px;
+
+}
+
+::-webkit-scrollbar-track {
+
+background: transparent;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+background: rgba(11, 79, 74, 0.25);
+
+border-radius: 9999px;
+
+}
+
+.dark ::-webkit-scrollbar-thumb {
+
+background: rgba(255, 255, 255, 0.2);
+
+}
+
+</style>
+
+</head>
+
+<body class="bg-[#f4f7f7] text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+
+
+<!-- =========================================================
+
+BARRA DE LOGOS INSTITUCIONAL (Fundo Branco)
+========================================================= -->
+
+<div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-3 px-4 transition-colors">
+
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-around gap-6 md:gap-10">
+
+
+
+<!-- Logo 1: FMSA - Hospital Maria Lucinda -->
+
+<div class="flex flex-col items-center justify-center select-none">
+
+<div class="flex items-center gap-1.5">
+
+<svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FMSA">
+
+<circle cx="32" cy="32" r="29" stroke="#1b5e20" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.45"/>
+
+<text x="15" y="27" fill="#1b5e20" font-family="Inter, sans-serif" font-weight="800" font-size="13">F</text>
+
+<text x="25" y="22" fill="#1b5e20" font-family="Inter, sans-serif" font-weight="800" font-size="13">M</text>
+
+<text x="38" y="27" fill="#1b5e20" font-family="Inter, sans-serif" font-weight="800" font-size="13">S</text>
+
+<text x="27" y="38" fill="#1b5e20" font-family="Inter, sans-serif" font-weight="800" font-size="13">A</text>
+
+<path d="M18 43 C26 49, 38 49, 46 43" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
+
+<path d="M22 47 C28 51, 36 51, 42 47" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+
+</svg>
+
+</div>
+
+<span class="text-[8px] font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase -mt-1">Hospital Maria Lucinda</span>
+
+</div>
+
+
+
+<!-- Logo 2: SUS -->
+
+<div class="flex items-center gap-2 select-none">
+
+<span class="text-3xl font-black tracking-tighter text-[#1e3a8a] dark:text-blue-400">SUS</span>
+
+<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SUS">
+
+<rect x="14" y="2" width="12" height="36" fill="#1e3a8a" class="dark:fill-blue-400"/>
+
+<rect x="2" y="14" width="36" height="12" fill="#1e3a8a" class="dark:fill-blue-400"/>
+
+<rect x="12" y="12" width="16" height="16" fill="#2563eb" opacity="0.25"/>
+
+</svg>
+
+</div>
+
+
+
+<!-- Logo 3: Secretaria da Saúde / Governo de Pernambuco -->
+
+<div class="flex items-center gap-3 select-none">
+
+<div class="text-right leading-tight">
+
+<div class="text-xs font-medium text-slate-600 dark:text-slate-300">Secretaria</div>
+
+<div class="text-xs font-medium text-slate-600 dark:text-slate-300">da Saúde</div>
+
+</div>
+
+<svg class="w-10 h-10 text-slate-700 dark:text-slate-300" viewBox="0 0 48 48" fill="none" aria-label="Brasão Pernambuco">
+
+<circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+
+<path d="M24 10L34 15V24C34 31 29.5 36.5 24 39C18.5 36.5 14 31 14 24V15L24 10Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+
+<circle cx="24" cy="23" r="4" fill="currentColor" opacity="0.3"/>
+
+<path d="M18 29H30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+
+</svg>
+
+<div class="leading-none">
+
+<div class="text-[7px] font-bold text-[#1e3a8a] dark:text-blue-400 uppercase tracking-wider mb-0.5">Governo de</div>
+
+<div class="flex flex-col font-black text-xs leading-[0.9] tracking-tight">
+
+<span class="text-[#2563eb]">PER</span>
+
+<span class="text-[#eab308]">NAM</span>
+
+<span class="text-[#dc2626]">BUCO</span>
+
+</div>
+
+<div class="text-[6px] font-semibold text-slate-500 dark:text-slate-400 uppercase mt-0.5">Estado de mudança</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Logo 4: UPA 24h Engenho Velho -->
+
+<div class="flex flex-col items-center leading-none select-none">
+
+<div class="flex items-baseline gap-0.5">
+
+<span class="text-2xl font-black tracking-tighter text-[#15803d] dark:text-emerald-400">UPA</span>
+
+<span class="text-2xl font-black tracking-tighter text-[#1d4ed8] dark:text-blue-400">24h</span>
+
+</div>
+
+<span class="text-[7px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Unidade de Pronto Atendimento</span>
+
+<span class="text-xs font-black text-[#4d7c0f] dark:text-lime-400 tracking-wide mt-0.5">ENGENHO VELHO</span>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+<!-- =========================================================
+
+2. CABEÇALHO PRINCIPAL (Verde Petróleo Escuro)
+
+========================================================= -->
+
+<header class="bg-[#0b4f4a] dark:bg-[#083431] text-white shadow-sm">
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+<div>
+
+<p class="text-xs sm:text-sm text-teal-100/90 font-medium tracking-wide">
+
+UPA Engenho Velho · Tecnologia da Informação
+
+</p>
+
+<h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">
+
+Inventário de equipamentos
+
+</h1>
+
+</div>
+
+
+
+<!-- Seletor de Tema -->
+
+<div class="flex items-center gap-3 self-start sm:self-center">
+
+<label for="themeSelect" class="text-sm font-semibold text-teal-50">Tema</label>
+
+<div class="relative">
+
+<select id="themeSelect"
+
+class="appearance-none bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium rounded-lg pl-3.5 pr-9 py-2 shadow-sm border border-transparent dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-300 cursor-pointer">
+
+<option value="light">Modo claro</option>
+
+<option value="dark">Modo escuro</option>
+
+</select>
+
+<svg class="w-4 h-4 text-slate-600 dark:text-slate-300 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+
+</svg>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<!-- =========================================================
+
+3. TELA DE LOGIN (Sem Conta Google - Usuário e Senha)
+
+========================================================= -->
+
+<section id="loginView" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+
+<div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+
+<div class="bg-[#0d5c56] dark:bg-[#083431] px-6 py-5 text-white">
+
+<p class="text-xs font-medium text-teal-100/90 uppercase tracking-wider">UPA Engenho Velho · Tecnologia da Informação</p>
+
+<h2 class="text-xl font-extrabold mt-0.5">Inventário de equipamentos</h2>
+
+<p class="text-xs text-teal-100/80 mt-1">Acesse com seu usuário e senha institucional</p>
+
+</div>
+
+
+
+<form id="formLogin" class="p-6 space-y-4">
+
+<div id="loginError" class="hidden rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:text-red-300">
+
+Usuário ou senha inválidos. Verifique suas credenciais.
+
+</div>
+
+
+
+<div>
+
+<label for="loginUser" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Usuário</label>
+
+<input type="text" id="loginUser" required autocomplete="username" placeholder="Digite seu usuário"
+
+class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0b4f4a]"/>
+
+</div>
+
+
+
+<div>
+
+<label for="loginPass" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Senha</label>
+
+<div class="relative">
+
+<input type="password" id="loginPass" required autocomplete="current-password" placeholder="Digite sua senha"
+
+class="w-full pl-3.5 pr-11 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0b4f4a]"/>
+
+<button type="button" onclick="togglePasswordVisibility('loginPass')" aria-label="Mostrar ou ocultar senha"
+
+class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
+
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+
+<path stroke-
